@@ -22,11 +22,11 @@ Requirement:
 
 Definitions:
 
-| Keyword			| Description 																			|
-|-------------------|---------------------------------------------------------------------------------------|
-| Test Suite		| Collection of test cases that are intended to be used to test a software program		|
-| Test Script		| Set of instructions that will guide test runner on how to execute test cases		 	|
-| Test Case			| Set of instructions that will be performed on the system under test					|
+| Keyword	| Description 									        |
+|---------------|---------------------------------------------------------------------------------------|
+| Test Suite    | Collection of test cases that are intended to be used to test a software program	|
+| Test Script	| Set of instructions that will guide test runner on how to execute test cases		|
+| Test Case	| Set of instructions that will be performed on the system under test		        |
 
 # Artos Features
 * Runner which provides flexibility to execute test cases multiple way.
@@ -168,15 +168,15 @@ Test status can be updated using following method :
         Refer: [Log4j Pattern](https://logging.apache.org/log4j/2.x/manual/layouts.html).
     * Log level support:
         * Following log levels are supported:
-            | Level | Description 																						|
-            |-------|---------------------------------------------------------------------------------------------------|
-            |DEBUG 	|Designates fine-grained informational events that are most useful to debug an application.			|
-            |ERROR	|Designates error events that might still allow the application to continue running.				|
-            |FATAL	|Designates severe error events that will presumably lead the application to abort.					|
-            |INFO	|Designates informational messages that highlight the progress of the application at coarse level.	|
-            |OFF	|The highest possible rank and is intended to turn off logging.										|
-            |TRACE	|Designates finer-grained informational events than the DEBUG.										|
-            |WARN	|Designates potentially harmful situations.															|
+         | Level | Description 				                                                             |
+         |-------|---------------------------------------------------------------------------------------------------|
+         |DEBUG  |Designates fine-grained informational events that are most useful to debug an application.	     |
+         |ERROR	 |Designates error events that might still allow the application to continue running.		     |
+         |FATAL	 |Designates severe error events that will presumably lead the application to abort.		     |
+         |INFO	 |Designates informational messages that highlight the progress of the application at coarse level.  |
+         |OFF	 |The highest possible rank and is intended to turn off logging.		   		     |
+         |TRACE	 |Designates finer-grained informational events than the DEBUG.				             |
+         |WARN	 |Designates potentially harmful situations.							     |
         * Note: Log level can be configured using `conf/framework_Configuration.xml` file.
     * Log can be enabled/disabled dynamically (Only applicable to general log)
         * Disable log dynamically: `TestContext().getLogger().disableGeneralLog();`
