@@ -103,12 +103,12 @@ Definitions:
 
 * Supported Test Status:
 
-    | Status 	| Usage when							|Order (higher order = worst outcome)	|
+    | Status 	| Usage when                            |Order (higher order = worst outcome)	|
     |-----------|---------------------------------------|---------------------------------------|
-    |PASS		|Test case executed without any errors	|0										|
-    |SKIP		|Test case is skipped					|1										|
-    |KTF		|Test case is known to fail				|2										|
-    |FAIL		|Test case failed						|3										|
+    |PASS	|Test case executed without any errors	|0					|
+    |SKIP	|Test case is skipped			|1			                |
+    |KTF	|Test case is known to fail		|2					|
+    |FAIL	|Test case failed	                |3					|
 
 * Usage:
 Test status can be updated using following method :
