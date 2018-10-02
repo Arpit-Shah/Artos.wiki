@@ -1,3 +1,5 @@
+
+[TOC]
 # Artos (Art of System Testing)
 Artos is a test framework designed for functional, system, end to end and/or unit testing. The Artos was developed to provide a framework which can work out of the box so user can focus on writing test cases.
 
@@ -22,11 +24,11 @@ Requirement:
 
 Definitions:
 
-| Keyword	| Description 									        |
-|---------------|---------------------------------------------------------------------------------------|
-| Test Suite    | Collection of test cases that are intended to be used to test a software program	|
-| Test Script	| Set of instructions that will guide test runner on how to execute test cases		|
-| Test Case	| Set of instructions that will be performed on the system under test		        |
+| Keyword			| Description 																			|
+|-------------------|---------------------------------------------------------------------------------------|
+| Test Suite		| Collection of test cases that are intended to be used to test a software program		|
+| Test Script		| Set of instructions that will guide test runner on how to execute test cases		 	|
+| Test Case			| Set of instructions that will be performed on the system under test					|
 
 # Artos Features
 * Runner which provides flexibility to execute test cases multiple way.
@@ -63,10 +65,10 @@ Definitions:
 ## Framework Configuration
 
 * Purpose:
-	* User can customise framework behaviour by changing appropriate argument(s) from `conf/framework_Configuration.xml` file.
+	* User can customise framework behaviour by changing appropriate argument(s) from `conf/framework_configuration.xml` file.
 
 * Facilities:
-	* If not present, Artos will generate default configuration file at location `conf/framework_Configuration.xml`.
+	* If not present, Artos will generate default configuration file at location `conf/framework_configuration.xml`.
 	* User can override some of the framework configuration using `Runner` object constructor.
 	* List of configurable features:
 		* Organisation information (Stamped on top of log file).
@@ -103,44 +105,16 @@ Definitions:
 
 * Supported Test Status:
 
-    | Status 	| Usage when                            |Order (higher order = worst outcome)	|
+    | Status 	| Usage when							|Order (higher order = worst outcome)	|
     |-----------|---------------------------------------|---------------------------------------|
-    |PASS	|Test case executed without any errors	|0					|
-    |SKIP	|Test case is skipped			|1			                |
-    |KTF	|Test case is known to fail		|2					|
-    |FAIL	|Test case failed	                |3					|
+    |PASS		|Test case executed without any errors	|0										|
+    |SKIP		|Test case is skipped					|1										|
+    |KTF		|Test case is known to fail				|2										|
+    |FAIL		|Test case failed						|3										|
 
 * Usage:
 Test status can be updated using following method :
 > `TestContext().setTestStatus(TestStatus.FAIL, "Did not expect to reach here");`
-
-## Known to Fail
-
-* Purpose:
-	* There may be a test scenario(s) which are known to be the bug but cannot be fixed straight away due to:
-		> * Priority
-		> OR
-		> * Project timelines
-		> OR
-		> * Bug may not be worth fixing.
-
-    In such case(s), those test case(s) should be marked as "known to fail" by setting test status to **KTF** upon test case failure. This will ensure that test case(s) does not end up in failed test case(s) list and user does not waste time re-investigating same issue(s).
-	* Second requirement is that when "known to fail" test case(s) will start passing because:
-		> * Bug is silently fixed
-		> OR
-		> * Software behaviour has changed
-
-	Then test engineer must be notified by marking test case with **FAIL** status. To enable this check user must set known to fail flag true using @KnownToFail annotation.
-
-* Facilities:
-	* If @KnownToFail flag is set to true then test case(s) outcome is expected to be **KTF**. If test outcome is different then test case will be considered **FAIL**. This will help user identify if bug was silently fixed or software behaviour has changed.
-	* `@KnownToFail` annotation can also be used to set bug reference number. If bug reference number is provided, it will be printed in following reports:
-		* Summary report
-		* Extent report.
-
-* Usage:
-	* User can mark test case as "Known to Fail" and/or user can set bug reference using `@KnownToFail` annotation.
-> Example: `@KnownToFail(ktf = true, bugref = "TICKET-123, TICKET-456")`
 
 ## Logging Framework
 
@@ -151,7 +125,7 @@ Test status can be updated using following method :
         * Capable of producing text and/or html log files.
 		* Generates real-time logs which can be used for performance measurement.
 		* Generates summary report which can be used as customer facing reports. (Separate to Extent Report)
-		* Provides features which can be very useful in test development. features are listed below.
+		* Provides features which can be very useful in test development.
 
 * Facilities:
     * Two log layouts are supported:
@@ -168,16 +142,16 @@ Test status can be updated using following method :
         Refer: [Log4j Pattern](https://logging.apache.org/log4j/2.x/manual/layouts.html).
     * Log level support:
         * Following log levels are supported:
-         | Level | Description 				                                                             |
-         |-------|---------------------------------------------------------------------------------------------------|
-         |DEBUG  |Designates fine-grained informational events that are most useful to debug an application.	     |
-         |ERROR	 |Designates error events that might still allow the application to continue running.		     |
-         |FATAL	 |Designates severe error events that will presumably lead the application to abort.		     |
-         |INFO	 |Designates informational messages that highlight the progress of the application at coarse level.  |
-         |OFF	 |The highest possible rank and is intended to turn off logging.		   		     |
-         |TRACE	 |Designates finer-grained informational events than the DEBUG.				             |
-         |WARN	 |Designates potentially harmful situations.							     |
-        * Note: Log level can be configured using `conf/framework_Configuration.xml` file.
+            | Level | Description 																						|
+            |-------|---------------------------------------------------------------------------------------------------|
+            |DEBUG 	|Designates fine-grained informational events that are most useful to debug an application.			|
+            |ERROR	|Designates error events that might still allow the application to continue running.				|
+            |FATAL	|Designates severe error events that will presumably lead the application to abort.					|
+            |INFO	|Designates informational messages that highlight the progress of the application at coarse level.	|
+            |OFF	|The highest possible rank and is intended to turn off logging.										|
+            |TRACE	|Designates finer-grained informational events than the DEBUG.										|
+            |WARN	|Designates potentially harmful situations.															|
+        * Note: Log level can be configured using `conf/framework_configuration.xml` file.
     * Log can be enabled/disabled dynamically (Only applicable to general log)
         * Disable log dynamically: `TestContext().getLogger().disableGeneralLog();`
         * Enable log dynamically: `TestContext().getLogger().enableGeneralLog();`
@@ -186,14 +160,14 @@ Test status can be updated using following method :
     * Log files are organised under test suite name for ease of use
         * Log files are created under the following hierarchy. `RootDir => SubDir => TestSuiteName => Log file`.
         > Example: `./reporting/SN-123/com.test.testsuite1/..`
-        * Root directory and Sub directory location can be configured using `conf/framework_Configuration.xml` file.
+        * Root directory and sub directory location can be configured using `conf/framework_configuration.xml` file.
     * Log framework abstraction
         * Log framework is abstracted so that log framework can be changed in future without breaking existing test scripts.
     * Log file tracking
         * All log files are tracked during runtime. If user requires to retrieve current log files (inclusive of text/html) they can utilise this functionality.
         * This functionality will also be used to find current log files and attach to email client.
-    * FAIL stamp injection
-        * FAIL Stamp is injected to log stream straight after test status is updated to FAIL. This allows user to know at which exact line the test case failed during execution.
+    * **FAIL** stamp injection
+        * **FAIL** Stamp is injected to log stream straight after test status is updated to FAIL. This allows user to know at which exact line the test case failed during execution.
     * Log rollover policy
         * Current log rollover policy is triggered based on a file size of 20MB.
         * 20MB was chosen to meet emailing requirement. Trigger policy can be exposed to user in future.
@@ -202,9 +176,9 @@ Test status can be updated using following method :
 
 * Usage:
 	* Enable/disable text/html log files:
-		* Can be configured using `conf/framework_Configuration.xml` file.
+		* Can be configured using `conf/framework_configuration.xml` file.
 	* Change log level and log directory:
-		* Can be configured using `conf/framework_Configuration.xml` file.
+		* Can be configured using `conf/framework_configuration.xml` file.
 	* logging simple string with level info or debug:
 	> `TestContext().getLogger().info("This is a test String" + "This is a test String 2");`
 	> `TestContext().getLogger().debug("This is a test String" + "This is a test String 2");`
@@ -230,7 +204,7 @@ Test status can be updated using following method :
 	* Final test result with bug reference number will be reported via Extent report.
 
 * Usage:
-	* Extent reporting can be enabled/disabled via `conf/framework_Configuration.xml` file.
+	* Extent reporting can be enabled/disabled via `conf/framework_configuration.xml` file.
 
 ## Real Time Logging
 
@@ -257,7 +231,59 @@ Test status can be updated using following method :
 	* By default, Artos is setup to stop on first failure. it can be configured to continue executing rest of the test cases.
 
 * Usage:
-	* Stop on Fail feature can be enabled/disabled via `conf/framework_Configuration.xml` file.
+	* Stop on Fail feature can be enabled/disabled via `conf/framework_configuration.xml` file.
+
+## Test Plan Extraction
+
+* Purpose:
+	* Artos encourages user to write test plan OR short summary of test case purpose within test class. Test plan within same file encourages user to read test purpose prior to modifying/updating test case. There might be a time when user may want to output all test plan information in a file or on a console. Artos provides a way to extract test plan with few lines of code.
+
+* Facilities:
+	* Test plan can be written above each test class using `@TestPlan()` annotation.
+	| Annotation tag	| Tag description 			|
+	|-------------------|---------------------------|
+	|description      	|test case description      |
+    |preparedBy      	|test code writters name    |
+    |preparationDate   	|test case creation date    |
+    |reviewedBy      	|test code reviewer name    |
+    |reviewDate      	|test case review date     	|
+    |bdd		      	|test plan in Gherkin format|
+
+* Usage:
+	* Test Plan for entire test suite can be generated using following code:
+```
+	ScanTestSuite testPlan = new ScanTestSuite("");
+	List<TestPlanWrapper> testPlanObjectList = testPlan.getTestPlan(context);
+	for (TestPlanWrapper testPlanObject : testPlanObjectList) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nTestCaseName : " + testPlanObject.getTestCaseName());
+        sb.append("\nDescription : " + testPlanObject.getTestDescription());
+        sb.append("\nPreparedBy : " + testPlanObject.getTestPreparedBy());
+        sb.append("\nPreparationDate : " + testPlanObject.getTestPreparationDate());
+        sb.append("\nReviewedBy : " + testPlanObject.getTestReviewedBy());
+        sb.append("\nReviewedDate : " + testPlanObject.getTestReviewedDate());
+        sb.append("\nBDD Test Plan : " + testPlanObject.getTestBDD());
+        System.out.println(sb.toString());
+    }
+```
+
+	* Test Plan for test cases inside specific package can be generated using following code:
+```
+	// replace com.artos.tests with fully qualified package name within test project
+	ScanTestSuite testPlan = new ScanTestSuite("com.artos.tests");
+	List<TestPlanWrapper> testPlanObjectList = testPlan.getTestPlan(context);
+	for (TestPlanWrapper testPlanObject : testPlanObjectList) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("\nTestCaseName : " + testPlanObject.getTestCaseName());
+        sb.append("\nDescription : " + testPlanObject.getTestDescription());
+        sb.append("\nPreparedBy : " + testPlanObject.getTestPreparedBy());
+        sb.append("\nPreparationDate : " + testPlanObject.getTestPreparationDate());
+        sb.append("\nReviewedBy : " + testPlanObject.getTestReviewedBy());
+        sb.append("\nReviewedDate : " + testPlanObject.getTestReviewedDate());
+        sb.append("\nBDD Test Plan : " + testPlanObject.getTestBDD());
+        System.out.println(sb.toString());
+    }
+```
 
 ## Global parameters
 
@@ -285,30 +311,6 @@ Test status can be updated using following method :
 >     </parameters>
 >   Note: Only String type of parameters can be set using XML test script but `setGlobalObject() & getGlobalObject()` can be used to set/retrieve any type of object(s) during run time.
 
-## Test Groups
-
-* Purpose:
-	* Test case can be grouped using `@Group` annotation. User can execute test case(s) which belong to specific group or groups. This can help segregate test cases based on features, automated/semiautomated/manual etc.. categories.
-
-* Facilities:
-    * Artos support executing test cases based on assigned test group(s).
-    * All test case(s) by default belong to group called `"*"`.
-    * Group names are case in-sensitive.
-
-* Usage:
-	* User can assign each test cases to desired group(s) by using `@group` annotation.
-	`@Group(group = { "CI", "SEMI_AUTO" })`.
-	* Group policy can be configured using XML test script.
->	To run all test cases
->	 	<groups>
->      		<group name="*"/>
->    	</groups>
->	To run test cases, belong to specific group or groups
->	 	<groups>
->      		<group name="CI"/>
->      		<group name="SEMI_AUTO"/>
->    	</groups>
-
 ## GUI Test Selector
 
 * Purpose:
@@ -327,13 +329,14 @@ Test status can be updated using following method :
         Before test cases are populated into GUI test selector, test cases are filtered for specified group(s). If user believes that group assignment is wrong, then it should be change in test script prior to launching test suite.
 
 * Usage:
-	* GUI test selector can be enabled/disabled using `conf/framework_Configuration.xml` file.
+	* GUI test selector can be enabled/disabled using `conf/framework_configuration.xml` file.
 
-> Note: If tests are executed on build server than disable GUI test selector using `conf/framework_Configuration.xml` file.
+		![GUI Test Selector](images/Test_Selector_1.png)
+
+> Note: If tests are executed on build server than disable GUI test selector using `conf/framework_configuration.xml` file.
 
 ## Annotations to mark test cases
 * Artos support many annotations to make test system more flexible.
-
 | Annotation 		| Usage 																|Mandatory/Optional	|
 |-------------------|-----------------------------------------------------------------------|-------------------|
 |@BeforeTestSuite   |Above the method which is executed prior to running a test suite		|Optional			|
@@ -344,62 +347,150 @@ Test status can be updated using following method :
 |@TestCase			|Above the test class which needs to recognised as a test case			|Mandatory			|
 |@TestPlan			|Above the test class. This provides basic info about test case			|Optional			|
 |@Group				|Above the test class. Assigns test case to a group or array of group	|Optional			|
+|@ExpectedException	|Above the test class. Assigns expected Exception test may throw		|Optional			|
 
 ### @BeforeTestSuite @AfterTestSuite @BeforeTest @AfterTest
-> 	public class Main implements PrePostRunnable {
->         public static ArrayList<TestExecutable> getTestList() throws Exception {
->             ...
->         }
->
->         public static void main(String[] args) throws Exception {
->             ...
->         }
->
->         @BeforeTestsuite
->         public void beforeTestsuite(TestContext context) throws Exception {
-> 			...
->         }
->
->         @AfterTestsuite
->         public void beforeTestsuite(TestContext context) throws Exception {
-> 			...
->         }
->
->         @BeforeTest
->         public void beforeTest(TestContext context) throws Exception {
-> 			...
->         }
->
->         @AfterTest
->         public void afterTest(TestContext context) throws Exception {
-> 			...
->         }
-> 	}
 
-### @TestCase @TestPlan @KnownToFail @Group
->     @Group(group = { "CI", "SEMI_AUTO" })
->     @TestPlan(decription = "Test", preparedBy = "JohnM", preparationDate = "", reviewedBy = "", reviewDate = "")
->     @TestCase(skip = false, sequence = 1, label = "regression")
->     @KnownToFail(ktf = true, bugref = "JIRA-????")
->     public class Test_Annotation implements TestExecutable {
->         public void execute(TestContext context) throws Exception {
->             // --------------------------------------------------------------------------------------------
->             ...
->             // --------------------------------------------------------------------------------------------
->         }
->     }
+* Annotation Example:
+```
+ 	public class Main implements PrePostRunnable {
+         public static ArrayList<TestExecutable> getTestList() throws Exception {
+             ...
+         }
+
+         public static void main(String[] args) throws Exception {
+             ...
+         }
+
+         @BeforeTestsuite
+         public void beforeTestsuite(TestContext context) throws Exception {
+ 			...
+         }
+
+         @AfterTestsuite
+         public void beforeTestsuite(TestContext context) throws Exception {
+ 			...
+         }
+
+         @BeforeTest
+         public void beforeTest(TestContext context) throws Exception {
+ 			...
+         }
+
+         @AfterTest
+         public void afterTest(TestContext context) throws Exception {
+ 			...
+         }
+ 	}
+```
+
+### @TestCase @TestPlan @KnownToFail @Group @ExpectedException
+
+* Annotation Example:
+```
+     @Group(group = { "CI", "SEMI_AUTO" })
+     @ExpectedException(expectedException = Exception.class, contains = "[^0-9]*[12]", enforce = true)
+     @TestPlan(decription = "Test", preparedBy = "JohnM", preparationDate = "", reviewedBy = "", reviewDate = "")
+     @TestCase(skip = false, sequence = 1, label = "regression")
+     @KnownToFail(ktf = true, bugref = "JIRA-????")
+     public class Test_Annotation implements TestExecutable {
+         public void execute(TestContext context) throws Exception {
+             // --------------------------------------------------------------------------------------------
+             ...
+             // --------------------------------------------------------------------------------------------
+         }
+     }
+```
 
 * Information populated using `@TestPlan` annotation is used in logging.
 * Each new test case execution will print test plan in log file and then all the logs will be appended so user can easily identify which logs belongs to which test cases.
 * If `@TestPlan` annotation is populated correctly then user can use generate test plan function to output a test plan for entire suite.
+```
+	// for all test cases in project
+	ScanTestSuite testPlan = new ScanTestSuite("");
+	logger.info(testPlan.getTestPlan(context));
 
->		// for all test cases in project
->		ScanTestSuite testPlan = new ScanTestSuite("");
->		logger.info(testPlan.getTestPlan(context));
->
->		// for test cases within com.test.project package
->		ScanTestSuite testPlan = new ScanTestSuite("com.test.project");
->		logger.info(testPlan.getTestPlan(context));
+	// for test cases within com.test.project package
+	ScanTestSuite testPlan = new ScanTestSuite("com.test.project");
+	logger.info(testPlan.getTestPlan(context));
+```
+
+### Known to Fail
+
+* Purpose:
+	* There may be a test scenario(s) which are known to be the bug but cannot be fixed straight away due to:
+		> * Priority
+		> OR
+		> * Project timelines
+		> OR
+		> * Bug may not be worth fixing.
+
+    In such case(s), those test case(s) should be marked as "known to fail" using @KnownToFail annotation and test status should be set to **KTF** upon test case failure. This will ensure that test case(s) does not end up in failed test case(s) list and user does not waste time re-investigating same issue(s).
+	* Second requirement is that when "known to fail" test case(s) will start passing because:
+		> * Bug is silently fixed
+		> OR
+		> * Software behaviour has changed
+
+	Then test engineer should be notified by marking test case with **FAIL** status.
+
+* Facilities:
+	* Known to fail test case(s) end result is expected to be either **KTF** or **FAIL**. If test result is different then test case will be considered **FAIL** by the test framework. This will help user identify if bug was silently fixed or software behaviour has changed.
+	* `@KnownToFail` annotation can also be used to mark test as "Known to Fail" and/or set bug reference number.
+	* If bug reference number is provided, it will be printed in following reports:
+		* Summary report
+		* Extent report.
+
+* Usage:
+	* User can mark test case as "Known to Fail" and/or user can set bug reference using `@KnownToFail` annotation.
+> Example: `@KnownToFail(ktf = true, bugref = "TICKET-123, TICKET-456")`
+
+### Test Groups
+
+* Purpose:
+	* Test case can be grouped using `@Group` annotation. User can execute test case(s) which belong to specific group or groups. This can help segregate test cases based on features, automated/semiautomated/manual etc.. categories.
+
+* Facilities:
+    * Artos supports executing test cases based on assigned test group(s).
+    * All test case(s) by default belong to group called `"*"`.
+    * Group names are case in-sensitive.
+
+* Usage:
+	* User can assign each test cases to desired group(s) by using `@group` annotation.
+	`@Group(group = { "CI", "SEMI_AUTO" })`.
+	* Group policy can be configured using XML test script.
+>	To run all test cases
+```
+	 	<groups>
+      		<group name="*"/>
+    	</groups>
+```
+>	To run test cases, belong to specific group or groups
+```
+	 	<groups>
+      		<group name="CI"/>
+      		<group name="SEMI_AUTO"/>
+    	</groups>
+```
+
+### Test Exception
+
+* Purpose:
+	* Test case can throw an exception. By specifying expected exception and/or exception message description, user can pass exception verification responsibility to runner.
+
+* Facilities:
+    * Artos supports handling test exception on runner level.
+    * Artos supports matching exception description using regular expression.
+
+* Usage:
+	* User can assign `@ExpectedException` annotation on top of test class as shown below.
+	`@ExpectedException(expectedException = Exception.class)`
+    OR
+	`@ExpectedException(expectedException = Exception.class, contains = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*")`
+    OR
+    `@ExpectedException(expectedException = Exception.class, contains = "[^0-9]*[12]?[0-9]{1,2}[^0-9]*", enforce = true)`
+	* If only exception is specified then upon test exception, exception class will be matched.
+	* If exception and exception message is specified then upon test exception, exception class and exception message will be matched (using regex).
+	* If `enforce = true` then test case must throw expected exception otherwise test case will be marked failed.
 
 ### Test Sequence and Execution
 * Each test suite consists of at least two types of classes:
@@ -429,22 +520,24 @@ Test status can be updated using following method :
 > WARNING: Test cases are only scanned within the same package (inclusive of child packages). If test case(s) specified in test script do not belong to the package scope, then those test case(s) will be ignored silently.
 
 Example code for PrePostRunnable class which supports all above methods
->     public class Main implements PrePostRunnable {
->         public static ArrayList<TestExecutable> getTestList() throws Exception {
->         	ArrayList<TestExecutable> tests = new ArrayList<TestExecutable>();
->         	// ---------------------------------------------------------------------
->         	// TODO User May Add Test Case Manually as show in sample below
->         	// tests.add(new Test_123());
->         	// tests.add(new Test_abc());
->         	// ---------------------------------------------------------------------
->         	return tests;
-> 		}
->
-> 		public static void main(String[] args) throws Exception {
-> 			Runner runner = new Runner(Main.class);
-> 			runner.run(args, getTestList(), 1);
-> 		}
-> 	}
+```
+     public class Main implements PrePostRunnable {
+         public static ArrayList<TestExecutable> getTestList() throws Exception {
+         	ArrayList<TestExecutable> tests = new ArrayList<TestExecutable>();
+         	// ---------------------------------------------------------------------
+         	// TODO User May Add Test Case Manually as show in sample below
+         	// tests.add(new Test_123());
+         	// tests.add(new Test_abc());
+         	// ---------------------------------------------------------------------
+         	return tests;
+ 		}
+
+ 		public static void main(String[] args) throws Exception {
+ 			Runner runner = new Runner(Main.class);
+ 			runner.run(args, getTestList(), 1);
+ 		}
+ 	}
+```
 
 ## Inbuilt Utilities for ease of use
 Artos has many inbuilt public utilities which can make test case writing easy. More Utilities will be added in future releases. Refer to API document for full information.
